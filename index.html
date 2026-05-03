@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10b981">
+  <title>סורק תזונה</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🍎 סורק תזונה</h1>
+      <button id="settings-btn" aria-label="הגדרות">⚙️</button>
+    </header>
+
+    <main>
+      <section id="capture-section">
+        <div id="preview-container">
+          <video id="video" autoplay playsinline></video>
+          <img id="photo-preview" alt="">
+          <canvas id="canvas" hidden></canvas>
+        </div>
+
+        <div id="controls">
+          <button id="capture-btn" class="primary">📷 צלם אוכל</button>
+          <button id="upload-btn" class="secondary">🖼️ מהגלריה</button>
+          <input type="file" id="file-input" accept="image/*" capture="environment" hidden>
+          <button id="retake-btn" class="secondary" hidden>צלם שוב</button>
+          <button id="analyze-btn" class="primary" hidden>נתח תזונה</button>
+        </div>
+      </section>
+
+      <section id="results-section" hidden>
+        <div id="loading" hidden>
+          <div class="spinner"></div>
+          <p>מנתח את התמונה...</p>
+        </div>
+
+        <div id="results-content" hidden>
+          <h2 id="food-name"></h2>
+          <p id="portion-info" class="portion"></p>
+
+          <div class="nutrition-grid">
+            <div class="nutrition-card calories">
+              <div class="value" id="calories">-</div>
+              <div class="label">קלוריות</div>
+            </div>
+            <div class="nutrition-card protein">
+              <div class="value" id="protein">-</div>
+              <div class="label">חלבון (ג')</div>
+            </div>
+            <div class="nutrition-card carbs">
+              <div class="value" id="carbs">-</div>
+              <div class="label">פחמימות (ג')</div>
+            </div>
+            <div class="nutrition-card fat">
+              <div class="value" id="fat">-</div>
+              <div class="label">שומן (ג')</div>
+            </div>
+            <div class="nutrition-card fiber">
+              <div class="value" id="fiber">-</div>
+              <div class="label">סיבים (ג')</div>
+            </div>
+            <div class="nutrition-card sugar">
+              <div class="value" id="sugar">-</div>
+              <div class="label">סוכר (ג')</div>
+            </div>
+          </div>
+
+          <div id="notes-container" hidden>
+            <h3>הערות</h3>
+            <p id="notes"></p>
+          </div>
+
+          <button id="save-btn" class="primary">💾 שמור בהיסטוריה</button>
+          <button id="new-scan-btn" class="secondary">סריקה חדשה</button>
+        </div>
+
+        <div id="error-message" hidden>
+          <p class="error" id="error-text"></p>
+          <button id="retry-btn" class="primary">נסה שוב</button>
+        </div>
+      </section>
+
+      <section id="history-section" hidden>
+        <h2>היסטוריה</h2>
+        <div id="daily-totals">
+          <h3>סה"כ היום</h3>
+          <div class="totals-grid">
+            <div><strong id="total-calories">0</strong> קלוריות</div>
+            <div><strong id="total-protein">0</strong> ג' חלבון</div>
+            <div><strong id="total-carbs">0</strong> ג' פחמימות</div>
+            <div><strong id="total-fat">0</strong> ג' שומן</div>
+          </div>
+        </div>
+        <ul id="history-list"></ul>
+        <button id="clear-history-btn" class="secondary">נקה היסטוריה</button>
+      </section>
+    </main>
+
+    <nav id="bottom-nav">
+      <button class="nav-btn active" data-view="capture">📷 צילום</button>
+      <button class="nav-btn" data-view="history">📊 היסטוריה</button>
+    </nav>
+
+    <dialog id="settings-dialog">
+      <h2>הגדרות</h2>
+      <label>
+        מפתח API של Gemini
+        <input type="password" id="api-key-input" placeholder="AIza...">
+      </label>
+      <p class="hint">מפתח חינמי מ-<a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com</a></p>
+      <div class="dialog-buttons">
+        <button id="save-key-btn" class="primary">שמור</button>
+        <button id="close-settings-btn" class="secondary">ביטול</button>
+      </div>
+    </dialog>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
