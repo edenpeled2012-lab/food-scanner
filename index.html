@@ -44,8 +44,12 @@
         </div>
 
         <div id="results-content" hidden>
-          <h2 id="food-name"></h2>
+          <div class="result-header">
+            <h2 id="food-name"></h2>
+            <span id="confidence-badge" class="confidence-badge" hidden></span>
+          </div>
           <p id="portion-info" class="portion"></p>
+          <span id="prep-badge" class="prep-badge" hidden></span>
 
           <div class="nutrition-grid">
             <div class="nutrition-card calories">
@@ -74,6 +78,16 @@
             </div>
           </div>
 
+          <div id="items-container" class="panel" hidden>
+            <h3>פירוט פריטים</h3>
+            <ul id="items-list" class="items-list"></ul>
+          </div>
+
+          <div class="panel">
+            <h3>סוג ארוחה</h3>
+            <div id="meal-selector" class="meal-selector"></div>
+          </div>
+
           <div id="notes-container" hidden>
             <h3>הערות</h3>
             <p id="notes"></p>
@@ -91,7 +105,19 @@
 
       <section id="history-section" hidden>
         <h2>היסטוריה</h2>
-        <div id="daily-totals">
+
+        <div id="goal-card" class="panel">
+          <div class="goal-header">
+            <h3>יעד יומי</h3>
+            <span id="goal-remaining" class="goal-remaining"></span>
+          </div>
+          <div class="goal-progress-track">
+            <div id="goal-progress-fill" class="goal-progress-fill"></div>
+          </div>
+          <div id="goal-progress-text" class="goal-progress-text"></div>
+        </div>
+
+        <div id="daily-totals" class="panel">
           <h3>סה"כ היום</h3>
           <div class="totals-grid">
             <div><strong id="total-calories">0</strong> קלוריות</div>
@@ -99,7 +125,23 @@
             <div><strong id="total-carbs">0</strong> ג' פחמימות</div>
             <div><strong id="total-fat">0</strong> ג' שומן</div>
           </div>
+
+          <div class="macro-section">
+            <div class="macro-bar">
+              <div id="macro-bar-protein" class="macro-segment seg-protein"></div>
+              <div id="macro-bar-carbs"   class="macro-segment seg-carbs"></div>
+              <div id="macro-bar-fat"     class="macro-segment seg-fat"></div>
+            </div>
+            <div class="macro-legend">
+              <span class="legend-item"><span class="legend-dot seg-protein"></span>חלבון <strong id="macro-legend-protein">0%</strong></span>
+              <span class="legend-item"><span class="legend-dot seg-carbs"></span>פחמ' <strong id="macro-legend-carbs">0%</strong></span>
+              <span class="legend-item"><span class="legend-dot seg-fat"></span>שומן <strong id="macro-legend-fat">0%</strong></span>
+            </div>
+          </div>
         </div>
+
+        <div id="meal-filter" class="meal-filter"></div>
+
         <ul id="history-list"></ul>
         <button id="clear-history-btn" class="secondary">נקה היסטוריה</button>
       </section>
@@ -117,6 +159,13 @@
         <input type="password" id="api-key-input" placeholder="AIza...">
       </label>
       <p class="hint">מפתח חינמי מ-<a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com</a></p>
+
+      <label>
+        יעד קלורי יומי
+        <input type="number" id="calorie-goal-input" min="500" max="6000" step="50" placeholder="2000">
+      </label>
+      <p class="hint">ברירת מחדל: 2000 קל'</p>
+
       <div class="dialog-buttons">
         <button id="save-key-btn" class="primary">שמור</button>
         <button id="close-settings-btn" class="secondary">ביטול</button>
